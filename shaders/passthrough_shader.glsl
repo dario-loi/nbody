@@ -25,6 +25,10 @@ layout(location = 0) out vec4 outColor;
 
 void main()
 {
-    const vec4 scene_color = texture(u_tex, Uv);
-    outColor = scene_color;
+    const vec3 hdr = texture(u_tex, Uv).rgb;
+
+    // tone map on luma, then gamma
+    const float luma = dot(hdr, vec3(0.2126, 0.7152, 0.0722));
+    const vec3 ldr = luma > 0.0 ? hdr * ((1.0 - exp(-luma)) / luma) : vec3(0.0);
+    outColor = vec4(pow(ldr, vec3(1.0 / 2.2)), 1.0);
 }

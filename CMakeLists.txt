@@ -157,6 +157,7 @@ target_include_directories(nbody PUBLIC
     ${STAPLEGL_MODULES_DIR}
     ${GLAD_INCLUDE_DIR}
     ${GLM_DIR}
+    ${EXTERNAL_DIR}
     ${STB_DIR}
 )
 target_link_libraries(nbody ${LIBS} TBB::tbb)

@@ -23,15 +23,14 @@ layout(location = 0) in vec2 Uv;
 
 layout(binding = 0) uniform sampler2D u_last_frame;
 uniform float u_time_delta;
+uniform float u_tau;
 
 layout(location = 0) out vec4 FragColor;
-
-const float tau = 1.5;
 
 void main()
 {
     vec4 last_color = texture(u_last_frame, Uv);
-    vec3 c = last_color.rgb - vec3(u_time_delta / tau);
+    vec3 c = last_color.rgb * exp(-u_time_delta / u_tau);
 
-    FragColor = vec4(max(c, vec3(0.0)), last_color.a);
+    FragColor = vec4(c, last_color.a);
 }
